@@ -1,21 +1,142 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My RPG</title>
-  <style>
-    body {
-      margin: 0;
-      background: black;
-    }
-    canvas {
-      display: block;
-      margin: auto;
-      background: #222;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Japanese-English RPG Quiz</title>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <canvas id="game" width="640" height="480"></canvas>
-  <script src="game.js"></script>
+
+<h1>⚔️ Japanese-English RPG Battle ⚔️</h1>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="active">
+  <button id="startBtn">Start Battle</button>
+</div>
+
+<!-- QUIZ / BATTLE SCREEN -->
+<div id="quizScreen" class="hidden">
+
+  <!-- TOP STATS -->
+  <div id="statsPanel">
+
+    <div class="level-section">
+      <div>
+        <strong>Level:</strong>
+        <span id="level">1</span>
+      </div>
+
+      <div
+        id="xpBarContainer"
+        aria-label="Experience Progress Bar"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <div id="xpBar"></div>
+      </div>
+
+      <small id="xpText">0 / 10 XP</small>
+    </div>
+
+    <div>
+      <strong>Score:</strong>
+      <span id="points">0</span>
+
+      |
+
+      <strong>Combo:</strong>
+      <span id="combo">0</span>
+    </div>
+
+  </div>
+
+  <!-- RPG BATTLE UI -->
+  <div id="battleUI">
+
+    <!-- PLAYER -->
+    <div class="player-panel">
+
+      <h2>🧙 Player</h2>
+
+      <div class="hp-bar-container">
+        <div id="playerHpBar" class="hp-bar"></div>
+      </div>
+
+      <p id="playerHpText">100 / 100</p>
+
+    </div>
+
+    <!-- ENEMY -->
+    <div class="enemy-panel">
+
+      <div id="enemySprite" class="enemy-sprite">👾</div>
+
+      <h2 id="enemyName">Slime</h2>
+
+      <div class="hp-bar-container">
+        <div id="enemyHpBar" class="hp-bar enemy"></div>
+      </div>
+
+      <p id="enemyHpText">30 / 30</p>
+
+    </div>
+
+  </div>
+
+  <!-- BATTLE LOG -->
+  <div id="battleLog">
+    ⚔️ A wild enemy appeared!
+  </div>
+
+  <!-- QUESTION AREA -->
+  <div id="questionArea">
+
+    <div id="jpText">月曜日</div>
+
+    <div id="enText"></div>
+
+  </div>
+
+  <!-- INPUT -->
+  <input
+    type="text"
+    id="answerInput"
+    autocomplete="off"
+    placeholder="Type the correct English"
+  />
+
+  <!-- FEEDBACK -->
+  <div id="feedback"></div>
+
+  <!-- CHOICES -->
+  <div id="choicesText"></div>
+
+  <!-- BUTTONS -->
+  <div id="buttonArea">
+
+    <button id="nextBtn" disabled>
+      Next
+    </button>
+
+    <button id="tryAgainBtn" style="display:none;">
+      Try Again
+    </button>
+
+  </div>
+
+</div>
+
+<!-- CONFETTI -->
+<canvas
+  id="confettiCanvas"
+  style="position:fixed; top:0; left:0; pointer-events:none; z-index:1000;"
+></canvas>
+
+<script src="script.js"></script>
+
 </body>
 </html>
