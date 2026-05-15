@@ -1,0 +1,424 @@
+/* === RESET === */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* === BODY === */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  background:
+    linear-gradient(to bottom, #f4f4f4, #dfe9f3);
+
+  color: #333;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+}
+
+/* === VISIBILITY === */
+
+.hidden {
+  display: none;
+}
+
+.active {
+  display: flex;
+}
+
+/* === TITLE === */
+
+h1 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+  text-align: center;
+}
+
+/* === MAIN SCREENS === */
+
+#startScreen,
+#quizScreen {
+  width: 100%;
+  max-width: 750px;
+
+  background: white;
+
+  border-radius: 16px;
+
+  padding: 24px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.15);
+
+  display: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* === STATS PANEL === */
+
+#statsPanel {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+
+  padding-bottom: 12px;
+
+  border-bottom: 2px solid #eee;
+}
+
+.level-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* === XP BAR === */
+
+#xpBarContainer {
+  width: 180px;
+  height: 14px;
+
+  background: #ddd;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  margin-top: 4px;
+}
+
+#xpBar {
+  width: 0%;
+  height: 100%;
+
+  background:
+    linear-gradient(to right, #4caf50, #81c784);
+
+  transition: width 0.3s ease;
+}
+
+#xpText {
+  margin-top: 4px;
+  font-size: 0.9em;
+  color: #2e7d32;
+}
+
+/* === RPG BATTLE UI === */
+
+#battleUI {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 20px;
+}
+
+/* === PLAYER / ENEMY PANELS === */
+
+.player-panel,
+.enemy-panel {
+  flex: 1;
+
+  background:
+    linear-gradient(to bottom, #ffffff, #f5f5f5);
+
+  border: 2px solid #ddd;
+
+  border-radius: 14px;
+
+  padding: 16px;
+
+  text-align: center;
+
+  min-height: 180px;
+
+  box-shadow:
+    inset 0 2px 6px rgba(255,255,255,0.6),
+    0 4px 10px rgba(0,0,0,0.08);
+}
+
+.enemy-panel {
+  border-color: #f5b7b1;
+}
+
+/* === ENEMY SPRITE === */
+
+.enemy-sprite {
+  font-size: 80px;
+
+  margin-bottom: 10px;
+
+  user-select: none;
+}
+
+/* === HP BARS === */
+
+.hp-bar-container {
+  width: 100%;
+  height: 22px;
+
+  background: #ddd;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  margin-bottom: 8px;
+}
+
+.hp-bar {
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(to right, #43a047, #66bb6a);
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.hp-bar.enemy {
+  background:
+    linear-gradient(to right, #d32f2f, #ef5350);
+}
+
+/* === BATTLE LOG === */
+
+#battleLog {
+  width: 100%;
+
+  min-height: 55px;
+
+  background: #f9f9f9;
+
+  border: 2px solid #ddd;
+
+  border-radius: 10px;
+
+  padding: 12px;
+
+  margin-bottom: 20px;
+
+  font-weight: bold;
+
+  text-align: center;
+
+  color: #2c3e50;
+}
+
+/* === QUESTION AREA === */
+
+#questionArea {
+  text-align: center;
+
+  margin-bottom: 18px;
+}
+
+#jpText {
+  font-size: 2em;
+
+  font-weight: bold;
+
+  color: #2c3e50;
+
+  margin-bottom: 10px;
+}
+
+#enText {
+  font-size: 1.2em;
+
+  color: #7f8c8d;
+
+  margin-bottom: 10px;
+}
+
+/* === INPUT === */
+
+#answerInput {
+  width: 100%;
+  max-width: 320px;
+
+  padding: 14px;
+
+  font-size: 1.1em;
+
+  border: 2px solid #ccc;
+
+  border-radius: 12px;
+
+  margin-bottom: 14px;
+
+  text-align: center;
+
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+#answerInput:focus {
+  outline: none;
+
+  border-color: #4caf50;
+
+  box-shadow:
+    0 0 10px rgba(76,175,80,0.3);
+}
+
+/* === FEEDBACK === */
+
+#feedback {
+  min-height: 40px;
+
+  margin-bottom: 14px;
+
+  text-align: center;
+
+  font-size: 1.05em;
+}
+
+/* === BUTTONS === */
+
+#buttonArea {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  padding: 12px 24px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  font-size: 1em;
+
+  cursor: pointer;
+
+  color: white;
+
+  transition:
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+#startBtn,
+#nextBtn {
+  background: #43a047;
+}
+
+#nextBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#tryAgainBtn {
+  background: #e53935;
+}
+
+/* === CHOICE OPTIONS === */
+
+#choicesText {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-bottom: 15px;
+}
+
+.choice-option {
+  padding: 8px 12px;
+
+  background: #fafafa;
+
+  border: 1px solid #ccc;
+
+  border-radius: 8px;
+
+  font-size: 0.95em;
+}
+
+/* === FLOATING DAMAGE === */
+
+.floating-damage {
+  position: fixed;
+
+  font-size: 32px;
+
+  font-weight: bold;
+
+  pointer-events: none;
+
+  z-index: 9999;
+
+  animation: floatUp 1s forwards;
+}
+
+@keyframes floatUp {
+
+  0% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+}
+
+/* === RESPONSIVE === */
+
+@media (max-width: 700px) {
+
+  #battleUI {
+    flex-direction: column;
+  }
+
+  .player-panel,
+  .enemy-panel {
+    width: 100%;
+  }
+
+  #statsPanel {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #answerInput {
+    max-width: 100%;
+  }
+
+}
