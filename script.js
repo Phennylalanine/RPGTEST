@@ -209,13 +209,17 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function startQuiz() {
 
-    document
-      .getElementById("quizScreen")
-      .classList.add("active");
+   const quizScreen =
+  document.getElementById("quizScreen");
 
-    document
-      .getElementById("startScreen")
-      .classList.remove("active");
+const startScreen =
+  document.getElementById("startScreen");
+
+quizScreen.classList.remove("hidden");
+quizScreen.classList.add("active");
+
+startScreen.classList.remove("active");
+startScreen.classList.add("hidden");
 
     currentQuestionIndex = 0;
 
